@@ -8,6 +8,6 @@
 
 ## 怎么运转
 
-- `.github/workflows/daily-checkin.yml` 在每天北京时间 12:23 自动运行，18:23 再兜底检查一次。
+- `.github/workflows/daily-checkin.yml` 在每天北京时间 12:23 自动运行，18:23 和 22:23 再兜底检查。
 - 当天已有记录就跳过，所以同一天只会产生一次打卡提交。
 - 记录写在 [daily-log.md](daily-log.md)，提交作者是仓库所有者。
