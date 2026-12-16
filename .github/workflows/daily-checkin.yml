@@ -2,9 +2,10 @@ name: Daily green dot
 
 on:
   schedule:
-    # 12:23 and 18:23 in Asia/Shanghai. The evening run is an idempotent backup.
+    # 12:23, 18:23 and 22:23 in Asia/Shanghai. Later runs are idempotent backups.
     - cron: "23 4 * * *"
     - cron: "23 10 * * *"
+    - cron: "23 14 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Write today's check-in
         env:
