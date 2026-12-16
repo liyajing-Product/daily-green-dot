@@ -1,0 +1,41 @@
+name: Daily green dot
+
+on:
+  schedule:
+    # 12:23 and 18:23 in Asia/Shanghai. The evening run is an idempotent backup.
+    - cron: "23 4 * * *"
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-green-dot
+  cancel-in-progress: false
+
+jobs:
+  check-in:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Write today's check-in
+        env:
+          TZ: Asia/Shanghai
+          AUTHOR_NAME: CoCo克克
+          AUTHOR_EMAIL: 266671097+liyajing-Product@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          today="$(date +%F)"
+          if grep -q "^| ${today} |" daily-log.md; then
+            echo "Already checked in for ${today}; nothing to do."
+            exit 0
+          fi
+          printf '| %s | 今日小绿点已点亮 ✅ |\n' "$today" >> daily-log.md
+          git config user.name "$AUTHOR_NAME"
+          git config user.email "$AUTHOR_EMAIL"
+          git add daily-log.md
+          git commit -m "chore: daily check-in ${today}"
+          git push
